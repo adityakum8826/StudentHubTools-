@@ -1,0 +1,46 @@
+<div id="view-tasks" class="app-view hidden max-w-6xl mx-auto flex flex-col">
+    <div class="mb-10">
+        <h2 class="text-4xl font-black mb-2" style="color: var(--text-main)">Tasks & Events</h2>
+        <p class="text-sm font-medium" style="color: var(--text-muted)">Track assignments, deadlines, and special dates.</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+
+        <div class="flex flex-col gap-6">
+            <div class="card-float p-4">
+                <div class="grid gap-2 grid-cols-[1fr_auto_auto]">
+                    <input type="text" id="new-task-title" placeholder="New task…" class="px-3 py-2 w-full text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                    <select id="new-task-priority" class="px-3 py-2 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);"><option value="low">Low</option><option value="medium" selected>Med</option><option value="high">High</option></select>
+                    <button id="add-task-btn" class="rounded-2xl px-4 py-2 text-sm font-bold text-black flex items-center gap-1" style="background: var(--accent);"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add</button>
+                </div>
+            </div>
+            <section class="card-float p-5" id="open-tasks-section">
+                <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Open Tasks</h2><span class="text-xs" style="color: var(--text-muted)" id="open-task-count">0</span></div>
+                <div id="open-tasks-empty" class="rounded-2xl border border-dashed p-6 text-center text-xs" style="border-color: var(--border-soft); color: var(--text-muted);">Nothing here yet.</div>
+                <ul id="open-tasks-list" class="divide-y mt-4 w-full" style="border-color: var(--border-soft);"></ul>
+            </section>
+        </div>
+
+        <div class="flex flex-col gap-6">
+            <div class="card-float p-4">
+                <div class="grid gap-2 grid-cols-[1fr_auto_auto_auto]">
+                    <input type="text" id="new-event-title" placeholder="Event or Birthday…" class="px-3 py-2 w-full text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                    <select id="new-event-type" class="px-3 py-2 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                        <option value="🎉 Birthday">Birthday</option>
+                        <option value="📅 Event" selected>Event</option>
+                        <option value="🚨 Deadline">Deadline</option>
+                        <option value="📌 Reminder">Reminder</option>
+                    </select>
+                    <input type="date" id="new-event-date" class="px-3 py-2 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                    <button id="add-event-btn" class="rounded-2xl px-4 py-2 text-sm font-bold text-black flex items-center gap-1" style="background: var(--accent);"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Save</button>
+                </div>
+            </div>
+            <section class="card-float p-5" id="events-section">
+                <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Upcoming Dates</h2><span class="text-xs" style="color: var(--text-muted)" id="event-count">0</span></div>
+                <div id="events-empty" class="rounded-2xl border border-dashed p-6 text-center text-xs" style="border-color: var(--border-soft); color: var(--text-muted);">No upcoming events.</div>
+                <ul id="events-list" class="divide-y mt-4 w-full" style="border-color: var(--border-soft);"></ul>
+            </section>
+        </div>
+
+    </div>
+</div>

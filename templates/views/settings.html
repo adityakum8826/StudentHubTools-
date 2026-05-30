@@ -1,0 +1,72 @@
+<div id="view-settings" class="app-view hidden max-w-6xl mx-auto flex flex-col h-[85vh]">
+    <div class="mb-10">
+        <h2 class="text-4xl font-black mb-2" style="color: var(--text-main)">Settings & Profile</h2>
+        <p class="text-sm font-medium" style="color: var(--text-muted)">Manage your student identity and app preferences.</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2 flex-1 overflow-y-auto pr-2 pb-10">
+
+        <section class="card-float p-6 lg:col-span-2">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Student Profile</h2>
+                <button id="save-profile-btn" class="rounded-xl px-4 py-2 text-xs font-bold text-black transition-colors" style="background: var(--accent);">Save Profile</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="text-xs font-medium text-gray-400 mb-1 block">Full Name</label>
+                    <input type="text" id="profile-name" class="w-full p-3 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-400 mb-1 block">Date of Birth</label>
+                    <input type="date" id="profile-dob" class="w-full p-3 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-400 mb-1 block">Degree / Course</label>
+                    <input type="text" id="profile-course" class="w-full p-3 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-400 mb-1 block">Institution</label>
+                    <input type="text" id="profile-school" class="w-full p-3 text-sm rounded-xl outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                </div>
+            </div>
+        </section>
+
+        <section class="card-float p-6">
+            <h2 class="text-sm font-semibold uppercase tracking-wider mb-4" style="color: var(--text-muted)">Theme Color</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="theme-color-container">
+                <button onclick="changeTheme('#E53935')" class="theme-btn group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all hover:border-gray-500" style="border-color: var(--border-soft);">
+                    <span class="h-9 w-9 shrink-0 rounded-xl bg-red-600"></span>
+                    <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate" style="color: var(--text-main)">Student Red</div></div>
+                </button>
+                <button onclick="changeTheme('#38BDF8')" class="theme-btn group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all hover:border-gray-500" style="border-color: var(--border-soft);">
+                    <span class="h-9 w-9 shrink-0 rounded-xl bg-sky-400"></span>
+                    <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate" style="color: var(--text-main)">Focus Blue</div></div>
+                </button>
+                <button onclick="changeTheme('#A855F7')" class="theme-btn group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all hover:border-gray-500" style="border-color: var(--border-soft);">
+                    <span class="h-9 w-9 shrink-0 rounded-xl bg-purple-500"></span>
+                    <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate" style="color: var(--text-main)">Study Purple</div></div>
+                </button>
+                <button onclick="changeTheme('#10B981')" class="theme-btn group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all hover:border-gray-500" style="border-color: var(--border-soft);">
+                    <span class="h-9 w-9 shrink-0 rounded-xl bg-emerald-500"></span>
+                    <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate" style="color: var(--text-main)">Calm Green</div></div>
+                </button>
+                <button onclick="changeTheme('#F97316')" class="theme-btn group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all hover:border-gray-500" style="border-color: var(--border-soft);">
+                    <span class="h-9 w-9 shrink-0 rounded-xl bg-orange-500"></span>
+                    <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate" style="color: var(--text-main)">Energy Orange</div></div>
+                </button>
+            </div>
+        </section>
+
+        <section class="card-float p-6">
+            <h2 class="text-sm font-semibold uppercase tracking-wider mb-4" style="color: var(--text-muted)">Appearance</h2>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <button onclick="setAppearance('light')" id="btn-mode-light" class="mode-btn flex items-center gap-3 rounded-2xl border p-4 transition-all hover:border-gray-500" style="border-color: var(--border-soft); color: var(--text-main);">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg> Light
+                </button>
+                <button onclick="setAppearance('dark')" id="btn-mode-dark" class="mode-btn flex items-center gap-3 rounded-2xl border p-4 transition-all hover:border-gray-500" style="border-color: var(--border-soft); color: var(--text-main);">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> Dark
+                </button>
+            </div>
+        </section>
+    </div>
+</div>

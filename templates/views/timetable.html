@@ -1,0 +1,48 @@
+<div id="view-timetable" class="app-view hidden max-w-6xl mx-auto flex flex-col pb-10 h-full">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 shrink-0">
+        <div>
+            <h2 class="text-4xl font-black mb-2" style="color: var(--text-main)">Timetable</h2>
+            <p class="text-sm font-medium" style="color: var(--text-muted)">Your personal daily schedule and activity blocks.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl text-sm font-bold shadow-lg" style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);">
+            <span id="timetable-today-ticker">Loading...</span>
+        </div>
+    </div>
+
+    <div class="card-float p-5 mb-8 shrink-0">
+        <h3 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--text-muted)">Add Activity Block</h3>
+        <div class="grid gap-3 grid-cols-1 lg:grid-cols-[1fr_auto]">
+            <input type="text" id="tt-subject" placeholder="Activity or Subject name…" class="px-3 py-2.5 w-full text-sm rounded-xl outline-none transition-colors" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+            <select id="tt-type" class="px-3 py-2.5 text-sm rounded-xl outline-none transition-colors cursor-pointer" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                <option value="Study">Study</option>
+                <option value="Lecture">Lecture</option>
+                <option value="Lab">Lab</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+            </select>
+        </div>
+        <div class="grid gap-3 grid-cols-2 md:grid-cols-4 lg:grid-cols-[auto_1fr_1fr_1fr_auto] mt-3 items-center">
+            <select id="tt-day" class="px-3 py-2.5 text-sm rounded-xl outline-none transition-colors cursor-pointer" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                <option value="Mon">Monday</option><option value="Tue">Tuesday</option><option value="Wed">Wednesday</option>
+                <option value="Thu">Thursday</option><option value="Fri">Friday</option><option value="Sat">Saturday</option><option value="Sun">Sunday</option>
+            </select>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-gray-500">From</span>
+                <input type="time" id="tt-start" class="px-3 py-2.5 w-full text-sm rounded-xl outline-none transition-colors" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-gray-500">To</span>
+                <input type="time" id="tt-end" class="px-3 py-2.5 w-full text-sm rounded-xl outline-none transition-colors" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+            </div>
+            <input type="text" id="tt-room" placeholder="Location (opt)" class="px-3 py-2.5 w-full text-sm rounded-xl outline-none transition-colors" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+            <button id="tt-add-btn" class="rounded-xl col-span-2 md:col-span-1 px-6 py-2.5 text-sm font-bold text-black flex items-center justify-center gap-2 transition-transform active:scale-95 hover:brightness-110" style="background: var(--accent);">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Block
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full overflow-x-auto pb-4 flex-1">
+        <div id="timetable-grid" class="grid gap-4 grid-cols-[repeat(7,minmax(240px,1fr))] h-full">
+            </div>
+    </div>
+</div>

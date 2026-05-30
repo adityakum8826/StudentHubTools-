@@ -1,0 +1,95 @@
+:root {
+    --bg-main: #0B0F17;
+    --bg-sidebar: #0B0F17;
+    --bg-card: #151923;
+    --bg-card-hover: #1A1F2B;
+
+    --border-soft: rgba(255, 255, 255, 0.06);
+    --border-strong: rgba(255, 255, 255, 0.12);
+
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+
+    --accent: #38BDF8;
+    --accent-soft: rgba(56, 189, 248, 0.1);
+
+    --radius-card: 24px;
+    --radius-btn: 16px;
+
+    --shadow-float: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px var(--accent-soft);
+}
+
+/* Add support for Light Mode toggle */
+body.light-mode {
+    --bg-main: #F8FAFC;
+    --bg-sidebar: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F8FAFC;
+
+    --border-soft: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.15);
+
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+
+    --shadow-float: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0; padding: 0;
+    height: 100vh; width: 100vw;
+    overflow: hidden;
+    display: flex;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-float {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+    transition: all 0.3s ease;
+}
+
+.card-float:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-card-hover);
+}
+
+.sidebar-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    color: var(--text-muted);
+    font-weight: 600; font-size: 0.875rem;
+    transition: all 0.2s ease; cursor: pointer;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(150, 150, 150, 0.05);
+    color: var(--text-main);
+}
+
+.sidebar-link.active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+
+select, input, textarea {
+    background-color: transparent;
+    color: var(--text-main);
+    transition: border-color 0.2s;
+}
+
+select:focus, input:focus, textarea:focus {
+    outline: none; border-color: var(--accent) !important;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

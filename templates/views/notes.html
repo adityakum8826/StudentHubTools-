@@ -1,0 +1,72 @@
+<div id="view-notes" class="app-view hidden max-w-6xl mx-auto flex flex-col h-[85vh]">
+    <div class="mb-8 flex justify-between items-end shrink-0">
+        <div>
+            <h2 class="text-4xl font-black mb-2" style="color: var(--text-main)">Notes</h2>
+            <p class="text-sm font-medium" style="color: var(--text-muted)">Capture ideas, lectures, and rich-text study material.</p>
+        </div>
+        <button id="add-note-btn" class="rounded-2xl px-5 py-2.5 text-sm font-bold text-black flex items-center gap-2 transition-transform active:scale-95 shadow-lg hover:brightness-110" style="background: var(--accent); shadow-color: var(--accent-soft);">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> New Note
+        </button>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[320px_1fr] flex-1 overflow-hidden pb-4">
+
+        <aside class="card-float flex flex-col overflow-hidden relative">
+            <div class="p-4 border-b shrink-0 bg-black/10" style="border-color: var(--border-soft);">
+                <div class="relative">
+                    <svg class="absolute left-3 top-2.5 h-4 w-4" style="color: var(--text-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="note-search" placeholder="Search your notes…" class="pl-9 pr-3 py-2 w-full text-sm rounded-xl outline-none transition-colors focus:ring-1 focus:ring-blue-500" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-soft); color: var(--text-main);">
+                </div>
+            </div>
+            <ul id="note-list" class="overflow-y-auto flex-1 p-3 space-y-2" style="border-color: var(--border-soft);">
+                </ul>
+        </aside>
+
+        <section class="card-float flex flex-col overflow-hidden relative" style="background: var(--bg-card);">
+
+            <div id="note-editor-empty" class="flex flex-1 items-center justify-center text-center p-6">
+                <div class="flex flex-col items-center">
+                    <div class="h-16 w-16 mb-4 rounded-2xl flex items-center justify-center bg-gray-800/30" style="color: var(--text-muted); border: 1px solid var(--border-soft);">
+                        <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <div class="text-base font-semibold" style="color: var(--text-main)">No Note Selected</div>
+                    <div class="mt-1 text-sm max-w-xs mx-auto" style="color: var(--text-muted)">Select a note from the sidebar or create a new one to start writing.</div>
+                </div>
+            </div>
+
+            <div id="note-editor-active" class="hidden flex-1 flex flex-col h-full">
+
+                <div class="flex flex-wrap items-center justify-between p-3 border-b shrink-0 bg-black/20" style="border-color: var(--border-soft);">
+                    <div class="flex items-center gap-1">
+                        <button onclick="formatNote('bold')" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-400 hover:text-white" title="Bold (Ctrl+B)"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4h8a4 4 0 014 4 4 4 0 01-4 4H6z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12h9a4 4 0 014 4 4 4 0 01-4 4H6z"/></svg></button>
+                        <button onclick="formatNote('italic')" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-400 hover:text-white" title="Italic (Ctrl+I)"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><line x1="19" y1="4" x2="10" y2="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="14" y1="20" x2="5" y2="20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="4" x2="9" y2="20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button onclick="formatNote('underline')" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-400 hover:text-white" title="Underline (Ctrl+U)"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 3v7a6 6 0 006 6 6 6 0 006-6V3"/><line x1="4" y1="21" x2="20" y2="21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <div class="w-px h-5 mx-2 bg-gray-700 rounded"></div>
+                        <button onclick="formatNote('insertUnorderedList')" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-400 hover:text-white" title="Bullet List"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                        <button onclick="formatNote('insertOrderedList')" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-400 hover:text-white" title="Numbered List"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+                    </div>
+
+                    <div class="flex items-center gap-2 pr-1">
+                        <span id="note-word-count" class="text-[10px] font-semibold px-2 py-1.5 rounded-lg bg-black/30" style="color: var(--text-muted); border: 1px solid var(--border-soft);">0 words</span>
+                        <div class="w-px h-5 mx-1 bg-gray-700 rounded"></div>
+
+                        <button id="note-pin-btn" class="p-1.5 rounded-lg text-gray-400 hover:text-yellow-500 hover:bg-yellow-500/10 transition-colors" title="Pin to Top"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg></button>
+
+                        <button id="note-export-btn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors" title="Download TXT File"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+
+                        <button id="note-delete-btn" class="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-colors" title="Delete Note"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+
+                        <button id="explicit-save-btn" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold text-black transition-all hover:brightness-110 active:scale-95 flex items-center gap-1" style="background: var(--accent);">
+                            Save <span id="note-saved-status" class="hidden ml-1"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-6 lg:p-8 flex flex-col gap-4">
+                    <input type="text" id="note-title-input" placeholder="Note Title..." class="text-4xl font-black bg-transparent border-none outline-none w-full tracking-tight" style="color: var(--text-main);">
+                    <div id="note-body-input" contenteditable="true" class="flex-1 bg-transparent border-none outline-none w-full text-[15px] leading-relaxed max-w-none" style="color: var(--text-muted);"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
